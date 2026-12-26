@@ -1,0 +1,7 @@
+# AI model/wasm files (~65 MB) are downloaded at runtime, not committed.
+# See README "Self-hosting the model" if you add them locally.
+assets/ai/
+
+.DS_Store
+Thumbs.db
+*.log
