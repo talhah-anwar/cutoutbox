@@ -515,13 +515,13 @@
     <div class="editor" id="view-editor">
       <div class="ed-topbar">
         <div class="ed-topbar-in">
-          <button class="btn btn-ghost" type="button" id="new-image-btn">← New Image</button>
+          <button class="btn btn-ghost" type="button" id="new-image-btn" title="New image (Shift+N)" aria-keyshortcuts="Shift+N">← New Image</button>
           <span class="ed-filename" id="ed-filename">image.png</span>
           <span class="spacer"></span>
           <div class="dl-wrap">
-            <button class="btn btn-yellow" type="button" id="dl-toggle" aria-haspopup="true" aria-expanded="false">Download ▾</button>
+            <button class="btn btn-yellow" type="button" id="dl-toggle" title="Download options (Ctrl/Cmd+S for PNG)" aria-haspopup="true" aria-expanded="false">Download ▾</button>
             <div class="dl-menu" id="dl-menu" role="menu">
-              <button type="button" id="dl-png">Download PNG<small>Transparent or chosen background · full size</small></button>
+              <button type="button" id="dl-png" title="Download PNG (Ctrl/Cmd+S)" aria-keyshortcuts="Control+S Meta+S">Download PNG<small>Transparent or chosen background · full size</small></button>
               <button type="button" id="dl-jpg">Download JPG<small>On chosen background (white if transparent) · full size</small></button>
             </div>
           </div>
@@ -549,6 +549,11 @@
               <option value="800x800">Small · 800×800</option>
             </select>
           </div>
+          <details class="hint">
+            <summary>Keyboard shortcuts</summary>
+            <p class="hint">Ctrl/Cmd+Z to undo, Ctrl/Cmd+Shift+Z to redo, Ctrl/Cmd+S to download a PNG.
+              In Erase / Restore, use [ and ] to resize the brush. Shift+N starts a new image.</p>
+          </details>
         </div>
 
         <aside class="panel">
@@ -585,14 +590,14 @@
             </div>
             <h4>Brush size</h4>
             <div class="range-row">
-              <input type="range" id="brush-range" min="4" max="160" value="48" />
+              <input type="range" id="brush-range" title="Smaller [ or larger ] brush" aria-keyshortcuts="[ ]" min="4" max="160" value="48" />
               <output id="brush-out">48px</output>
             </div>
             <p class="hint">Paint on the image: Erase removes parts of the subject, Restore paints the AI cut-out back. Switch to the Background tab to stop brushing.</p>
             <h4>History</h4>
             <div style="display:flex;gap:8px">
-              <button class="btn btn-ghost" type="button" id="undo-btn" style="flex:1" disabled>↩ Undo</button>
-              <button class="btn btn-ghost" type="button" id="redo-btn" style="flex:1" disabled>↪ Redo</button>
+              <button class="btn btn-ghost" type="button" id="undo-btn" title="Undo (Ctrl/Cmd+Z)" aria-keyshortcuts="Control+Z Meta+Z" style="flex:1" disabled>↩ Undo</button>
+              <button class="btn btn-ghost" type="button" id="redo-btn" title="Redo (Ctrl/Cmd+Shift+Z)" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" style="flex:1" disabled>↪ Redo</button>
             </div>
             <button class="btn btn-ghost full-btn" type="button" id="reset-mask-btn">Reset to AI result</button>
           </div>
@@ -1404,6 +1409,30 @@
       $('#shadow-alpha').addEventListener('input', function (e) { state.shadow.alpha = +e.target.value; $('#shadow-alpha-out').textContent = state.shadow.alpha + '%'; if (state.shadow.on) render(); });
       $('#shadow-blur').addEventListener('input', function (e) { state.shadow.blur = +e.target.value; $('#shadow-blur-out').textContent = state.shadow.blur + 'px'; if (state.shadow.on) render(); });
       $('#shadow-dist').addEventListener('input', function (e) { state.shadow.dist = +e.target.value; $('#shadow-dist-out').textContent = state.shadow.dist + 'px'; if (state.shadow.on) render(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (!$('#view-editor').classList.contains('show') || e.defaultPrevented || e.isComposing || e.altKey) return;
+        if (!(e.target instanceof Element) || e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
+
+        var key = e.key.toLowerCase();
+        var button;
+        if (e.ctrlKey || e.metaKey) {
+          if (key === 'z') button = e.shiftKey ? '#redo-btn' : '#undo-btn';
+          if (key === 's' && !e.shiftKey) button = '#dl-png';
+        } else if (e.shiftKey && key === 'n') {
+          button = '#new-image-btn';
+        } else if (!e.shiftKey && state.activeTab === 'brush' && (key === '[' || key === ']')) {
+          e.preventDefault();
+          var range = $('#brush-range');
+          if (key === '[') range.stepDown();
+          else range.stepUp();
+          range.dispatchEvent(new Event('input'));
+          return;
+        }
+        if (!button) return;
+        e.preventDefault();
+        if (!painting && !e.repeat) $(button).click();
+      });
 
       /* ---------------- Download ---------------- */
       var dlMenu = $('#dl-menu');
