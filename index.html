@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-    <title>CutoutBox — Remove Image Background</title>
+    <title data-i18n="title">CutoutBox — Remove Image Background</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
@@ -54,13 +54,13 @@
       .logo-name { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.28rem; letter-spacing: -.5px; }
       .logo-name em { font-style: normal; color: var(--blue); }
       .logo-domain { font-size: .68rem; font-weight: 800; color: var(--muted); letter-spacing: .6px; }
-      .nav-links { display: flex; gap: 4px; margin-left: 8px; }
+      .nav-links { display: flex; gap: 4px; margin-inline-start: 8px; }
       .nav-links a {
         color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem;
         padding: 10px 12px; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center;
       }
       .nav-links a:hover { background: var(--soft-bg); color: var(--blue-dark); }
-      .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+      .nav-cta { margin-inline-start: auto; display: flex; gap: 10px; align-items: center; }
       .btn {
         border: 0; border-radius: 10px; font-weight: 800; font-size: .98rem;
         padding: 10px 22px; display: inline-flex; align-items: center; gap: 8px; justify-content: center;
@@ -77,9 +77,9 @@
 
       /* ---------- Hero ---------- */
       .hero { background: linear-gradient(180deg, #fdfefe 0%, var(--soft-bg) 100%); border-bottom: 1px solid var(--line); overflow: hidden; }
-      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; padding: 56px 0 64px; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; padding: 56px 20px 64px; }
       .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -1px; }
-      .hero h1 .hl { position: relative; white-space: nowrap; z-index: 0; }
+      .hero h1 .hl { position: relative; display: inline-block; max-width: 100%; z-index: 0; }
       .hero h1 .hl::after {
         content: ""; position: absolute; left: -2px; right: -2px; bottom: 4px; height: .34em;
         background: var(--yellow); z-index: -1; border-radius: 2px;
@@ -96,6 +96,7 @@
 
       /* Upload card */
       .upload-card {
+        min-width: 0;
         background: #fff; border-radius: 20px; box-shadow: var(--shadow-card);
         padding: 30px 30px 24px; text-align: center; border: 1px solid #eef3f7;
       }
@@ -116,7 +117,7 @@
       .sample-row { display: flex; gap: 10px; justify-content: center; }
       .sample-row button {
         border: 2px solid transparent; padding: 0; border-radius: 12px; overflow: hidden; background: none;
-        width: 86px; height: 64px; flex: none;
+        width: 86px; height: 64px; min-width: 0;
       }
       .sample-row button:hover { border-color: var(--blue); }
       .sample-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -145,11 +146,11 @@
       .feature h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 6px; }
       .feature p { color: var(--muted); font-weight: 600; font-size: .92rem; line-height: 1.55; }
       .demo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      .demo-card { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #fff; text-align: left; padding: 0; width: 100%; }
+      .demo-card { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #fff; text-align: start; padding: 0; width: 100%; }
       .demo-card .pair { position: relative; height: 190px; }
       .demo-card .pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .demo-card .tag {
-        position: absolute; left: 10px; bottom: 10px; background: rgba(20,35,50,.82); color: #fff;
+        position: absolute; inset-inline-start: 10px; bottom: 10px; background: rgba(20,35,50,.82); color: #fff;
         font-size: .75rem; font-weight: 800; padding: 5px 10px; border-radius: 20px;
       }
       .demo-card .lbl { padding: 12px 16px; font-weight: 800; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
@@ -185,20 +186,20 @@
       .ed-topbar-in { display: flex; align-items: center; gap: 12px; padding: 10px 18px; max-width: 1440px; margin: 0 auto; flex-wrap: wrap; }
       .ed-filename { font-weight: 800; font-size: .93rem; color: var(--ink); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .ed-topbar .spacer { flex: 1; }
-      .dl-wrap { position: relative; }
+      .dl-wrap { position: relative; margin-inline-start: auto; }
       .dl-menu {
-        position: absolute; right: 0; top: calc(100% + 8px); background: #fff; border: 1px solid var(--line);
+        position: absolute; inset-inline-end: 0; top: calc(100% + 8px); background: #fff; border: 1px solid var(--line);
         border-radius: 12px; box-shadow: var(--shadow-card); padding: 8px; width: 250px; display: none; z-index: 70;
       }
       .dl-menu.open { display: block; }
       .dl-menu button {
-        display: flex; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px;
+        display: flex; width: 100%; text-align: start; background: none; border: 0; border-radius: 8px;
         padding: 10px 12px; font-weight: 700; font-size: .92rem; align-items: center; gap: 10px; color: var(--ink);
       }
       .dl-menu button:hover { background: var(--soft-bg); }
       .dl-menu small { display: block; color: var(--muted); font-weight: 600; font-size: .78rem; }
       .ed-main { display: grid; grid-template-columns: 1fr 348px; gap: 0; max-width: 1440px; margin: 0 auto; align-items: start; }
-      .stage-col { padding: 22px 18px 30px; }
+      .stage-col { min-width: 0; padding: 22px 18px 30px; }
       .stage {
         border-radius: 16px; overflow: hidden; position: relative; display: grid; place-items: center;
         min-height: 420px; padding: 18px;
@@ -219,7 +220,7 @@
       .zoom-label { font-weight: 800; color: var(--muted); min-width: 48px; text-align: center; font-size: .9rem; }
       .size-select { border: 1.5px solid var(--line); border-radius: 9px; padding: 8px 10px; font: inherit; font-weight: 700; font-size: .88rem; background: #fff; }
       /* Side panel */
-      .panel { background: #fff; border-left: 1px solid var(--line); min-height: calc(100vh - 57px); position: sticky; top: 57px; }
+      .panel { background: #fff; border-inline-start: 1px solid var(--line); min-height: calc(100vh - 57px); position: sticky; top: 57px; }
       .tabs { display: flex; border-bottom: 1px solid var(--line); }
       .tabs button {
         flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 13px 4px 11px;
@@ -251,7 +252,7 @@
       .color-row input[type="color"] { width: 46px; height: 38px; border: 1.5px solid var(--line); border-radius: 9px; padding: 2px; background: #fff; cursor: pointer; }
       input[type="range"] { width: 100%; accent-color: var(--blue); min-height: 2.25rem; }
       .range-row { display: flex; align-items: center; gap: 12px; }
-      .range-row output { font-weight: 800; font-size: .88rem; min-width: 42px; text-align: right; color: var(--muted); }
+      .range-row output { font-weight: 800; font-size: .88rem; min-width: 42px; text-align: end; color: var(--muted); }
       .seg { display: flex; background: var(--soft-bg); border: 1px solid var(--line); border-radius: 11px; padding: 4px; gap: 4px; }
       .seg button { flex: 1; border: 0; background: none; border-radius: 8px; font-weight: 800; padding: 9px 6px; font-size: .92rem; color: var(--muted); }
       .seg button.active { background: #fff; color: var(--blue-dark); box-shadow: 0 1px 5px rgba(16,52,84,.15); }
@@ -263,14 +264,15 @@
       }
       .switch i::after {
         content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff;
-        top: 3px; left: 3px; transition: left .15s; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+        top: 3px; inset-inline-start: 3px; transition: inset-inline-start .15s; box-shadow: 0 1px 4px rgba(0,0,0,.25);
       }
       .switch input:checked + i { background: var(--blue); }
-      .switch input:checked + i::after { left: 25px; }
+      .switch input:checked + i::after { inset-inline-start: 25px; }
       .panel .full-btn { width: 100%; margin-top: 10px; }
       .hint { font-size: .83rem; color: var(--muted); font-weight: 600; line-height: 1.55; margin-top: 10px; }
 
       .toast {
+        width: max-content; overflow-wrap: anywhere; pointer-events: none;
         position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(80px);
         background: #20303f; color: #fff; font-weight: 700; font-size: .92rem; padding: 12px 20px;
         border-radius: 12px; z-index: 200; opacity: 0; transition: all .3s ease; max-width: min(92vw, 520px); text-align: center;
@@ -279,14 +281,22 @@
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       .hidden { display: none !important; }
 
+      html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h4 { letter-spacing: normal; }
       @media (max-width: 900px) {
-        .hero-grid { grid-template-columns: 1fr; padding: 38px 0 46px; gap: 30px; }
+        .hero-grid { grid-template-columns: minmax(0, 1fr); padding: 38px 20px 46px; gap: 30px; }
         .steps, .features, .demo-strip { grid-template-columns: 1fr; }
         .nav-links { display: none; }
         .ed-main { grid-template-columns: 1fr; }
-        .panel { position: static; border-left: 0; border-top: 1px solid var(--line); min-height: 0; }
+        .panel { position: static; border-inline-start: 0; border-top: 1px solid var(--line); min-height: 0; }
         .stage { min-height: 300px; }
         .ed-filename { max-width: 130px; }
+      }
+      @media (max-width: 520px) {
+        .nav .logo-text { display: none; }
+        .nav { gap: 8px; padding-inline: 12px; }
+        .hero h1 { font-size: 2rem; }
+        .upload-card { padding-inline: 16px; }
+        .btn { padding-inline: 14px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -300,23 +310,24 @@
     <div id="view-home">
       <header class="site">
         <div class="wrap nav">
-          <a class="logo" href="#" aria-label="CutoutBox home">
+          <a class="logo" href="#" data-i18n-aria-label="home" aria-label="CutoutBox home">
             <span class="logo-mark" aria-hidden="true">
               <svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0b8ce8"/><rect x="10.5" y="10.5" width="27" height="27" rx="4" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="4.5 3.8"/><circle cx="23" cy="20.5" r="4" fill="#ffffff"/><path d="M16 32.5c1-3.8 3.6-5.7 7-5.7s6 1.9 7 5.7z" fill="#ffffff"/><g transform="translate(29.5 5.5) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><circle cx="6" cy="6" r="3" fill="#0b8ce8"/><circle cx="6" cy="18" r="3" fill="#0b8ce8"/><path d="M20 4 8.12 15.88"/><path d="M14.47 12.48 20 20"/><path d="M8.12 8.12 12 12"/></g></svg>
             </span>
-            <span class="logo-text">
+            <span class="logo-text" dir="ltr">
               <span class="logo-name">Cutout<em>Box</em></span>
               <span class="logo-domain">cutoutbox.com</span>
             </span>
           </a>
-          <nav class="nav-links" aria-label="Main">
-            <a href="#top">Remove Background</a>
-            <a href="#how">How to use</a>
-            <a href="#tools">Tools</a>
-            <a href="#faq">FAQ</a>
+          <nav class="nav-links" data-i18n-aria-label="main" aria-label="Main">
+            <a href="#top" data-i18n="remove">Remove Background</a>
+            <a href="#how" data-i18n="how">How to use</a>
+            <a href="#tools" data-i18n="tools">Tools</a>
+            <a href="#faq" data-i18n="faq">FAQ</a>
           </nav>
           <div class="nav-cta">
-            <button class="btn btn-blue" type="button" data-upload-trigger>Upload Image</button>
+            <select class="size-select language" data-i18n-aria-label="language" aria-label="Language"></select>
+            <button class="btn btn-blue" type="button" data-upload-trigger data-i18n="upload">Upload Image</button>
           </div>
         </div>
       </header>
@@ -325,38 +336,38 @@
         <section class="hero">
           <div class="wrap hero-grid">
             <div>
-              <h1>Remove Image <span class="hl">Background</span></h1>
-              <p class="hero-sub">100% automatically and free — in a single click. No sign-up, no watermark, and your photo never leaves your device: the AI runs right here in your browser.</p>
+              <h1><span data-i18n="hero">Remove Image</span> <span class="hl" data-i18n="highlight">Background</span></h1>
+              <p class="hero-sub" data-i18n="intro">100% automatically and free — in a single click. No sign-up, no watermark, and your photo never leaves your device: the AI runs right here in your browser.</p>
               <ul class="hero-points">
-                <li><span class="tick">✓</span> Fully automatic — about 5 seconds per photo</li>
-                <li><span class="tick">✓</span> Fine hair, fur and tricky edges handled by AI</li>
-                <li><span class="tick">✓</span> Full-resolution PNG download, free</li>
+                <li><span class="tick">✓</span> <span data-i18n="speed">Fully automatic — about 5 seconds per photo</span></li>
+                <li><span class="tick">✓</span> <span data-i18n="edges">Fine hair, fur and tricky edges handled by AI</span></li>
+                <li><span class="tick">✓</span> <span data-i18n="free">Full-resolution PNG download, free</span></li>
               </ul>
               <div class="stars">
-                <span>Built for photographers, online sellers &amp; designers</span>
+                <span data-i18n="audience">Built for photographers, online sellers &amp; designers</span>
               </div>
             </div>
 
             <div class="upload-card" id="drop-zone">
-              <button class="btn btn-blue big-btn" type="button" data-upload-trigger>Upload Image</button>
-              <p class="drop-hint">or drop a file<span>Ctrl+V to paste an image, or use an image URL</span></p>
+              <button class="btn btn-blue big-btn" type="button" data-upload-trigger data-i18n="upload">Upload Image</button>
+              <p class="drop-hint"><strong data-i18n="drop">or drop a file</strong><span data-i18n="pasteHint">Ctrl+V to paste an image, or use an image URL</span></p>
               <div class="paste-row">
-                <button class="link-btn" type="button" id="paste-btn">Paste image</button>
-                <button class="link-btn" type="button" id="url-toggle">Use image URL</button>
+                <button class="link-btn" type="button" id="paste-btn" data-i18n="paste">Paste image</button>
+                <button class="link-btn" type="button" id="url-toggle" data-i18n="useUrl">Use image URL</button>
               </div>
               <div class="url-box" id="url-box">
-                <input type="url" id="url-input" placeholder="https://example.com/photo.jpg" aria-label="Image URL" />
-                <button class="btn btn-blue" type="button" id="url-load">Load</button>
+                <input type="url" id="url-input" dir="ltr" placeholder="https://example.com/photo.jpg" data-i18n-aria-label="url" aria-label="Image URL" />
+                <button class="btn btn-blue" type="button" id="url-load" data-i18n="load">Load</button>
               </div>
               <div class="samples">
-                <p>No image? Try one of these:</p>
+                <p data-i18n="samples">No image? Try one of these:</p>
                 <div class="sample-row">
-                  <button type="button" data-sample="assets/sample-person.webp" aria-label="Try the portrait sample"><img src="assets/sample-person.webp" alt="Portrait sample photo" /></button>
-                  <button type="button" data-sample="assets/sample-shoe.webp" aria-label="Try the shoe sample"><img src="assets/sample-shoe.webp" alt="Red sneaker sample photo" /></button>
-                  <button type="button" data-sample="assets/sample-dog.webp" aria-label="Try the dog sample"><img src="assets/sample-dog.webp" alt="Golden retriever sample photo" /></button>
+                  <button type="button" data-sample="assets/sample-person.webp" data-i18n-aria-label="tryPortrait" aria-label="Try the portrait sample"><img src="assets/sample-person.webp" data-i18n-alt="portraitAlt" alt="Portrait sample photo" /></button>
+                  <button type="button" data-sample="assets/sample-shoe.webp" data-i18n-aria-label="tryShoe" aria-label="Try the shoe sample"><img src="assets/sample-shoe.webp" data-i18n-alt="shoeAlt" alt="Red sneaker sample photo" /></button>
+                  <button type="button" data-sample="assets/sample-dog.webp" data-i18n-aria-label="tryDog" aria-label="Try the dog sample"><img src="assets/sample-dog.webp" data-i18n-alt="dogAlt" alt="Golden retriever sample photo" /></button>
                 </div>
               </div>
-              <p class="fineprint">By uploading an image you agree to use it only where you have the right to do so. Images are processed locally in your browser and are never uploaded to a server.</p>
+              <p class="fineprint" data-i18n="rights">By uploading an image you agree to use it only where you have the right to do so. Images are processed locally in your browser and are never uploaded to a server.</p>
             </div>
           </div>
         </section>
@@ -364,24 +375,24 @@
         <section class="block" id="how">
           <div class="wrap">
             <div class="sec-head">
-              <h2>Remove backgrounds in 3 steps</h2>
-              <p>Just like the classic tool: upload, let the AI do the cutting, download. Then polish it in the built-in editor.</p>
+              <h2 data-i18n="steps">Remove backgrounds in 3 steps</h2>
+              <p data-i18n="stepsIntro">Just like the classic tool: upload, let the AI do the cutting, download. Then polish it in the built-in editor.</p>
             </div>
             <div class="steps">
               <div class="step">
                 <div class="num">1</div>
-                <h3>Upload your image</h3>
-                <p>Drag &amp; drop, browse, paste from your clipboard or load from a URL. JPG, PNG and WebP all work.</p>
+                <h3 data-i18n="uploadStep">Upload your image</h3>
+                <p data-i18n="uploadHelp">Drag &amp; drop, browse, paste from your clipboard or load from a URL. JPG, PNG and WebP all work.</p>
               </div>
               <div class="step">
                 <div class="num">2</div>
-                <h3>AI removes the background</h3>
-                <p>The neural network separates subject from background — people, products, animals, cars and more — in seconds.</p>
+                <h3 data-i18n="cutStep">AI removes the background</h3>
+                <p data-i18n="cutHelp">The neural network separates subject from background — people, products, animals, cars and more — in seconds.</p>
               </div>
               <div class="step">
                 <div class="num">3</div>
-                <h3>Edit &amp; download</h3>
-                <p>Add a new background, fix edges with the magic brush, drop in a shadow, resize — then download in full resolution.</p>
+                <h3 data-i18n="editStep">Edit &amp; download</h3>
+                <p data-i18n="editHelp">Add a new background, fix edges with the magic brush, drop in a shadow, resize — then download in full resolution.</p>
               </div>
             </div>
           </div>
@@ -390,21 +401,21 @@
         <section class="block alt">
           <div class="wrap">
             <div class="sec-head">
-              <h2>Try it on these</h2>
-              <p>Tap any sample to send it through the remover and see the result for yourself.</p>
+              <h2 data-i18n="examples">Try it on these</h2>
+              <p data-i18n="exampleHint">Tap any sample to send it through the remover and see the result for yourself.</p>
             </div>
             <div class="demo-strip">
               <button class="demo-card" type="button" data-sample="assets/sample-person.webp">
-                <span class="pair"><img src="assets/sample-person.webp" alt="Portrait photo sample" /><span class="tag">People</span></span>
-                <span class="lbl">Portraits &amp; hair <span>Try it →</span></span>
+                <span class="pair"><img src="assets/sample-person.webp" data-i18n-alt="examplePortrait" alt="Portrait photo sample" /><span class="tag" data-i18n="people">People</span></span>
+                <span class="lbl"><strong data-i18n="portraits">Portraits &amp; hair</strong> <span data-i18n="tryIt">Try it →</span></span>
               </button>
               <button class="demo-card" type="button" data-sample="assets/sample-shoe.webp">
-                <span class="pair"><img src="assets/sample-shoe.webp" alt="Sneaker product photo sample" /><span class="tag">Products</span></span>
-                <span class="lbl">Product photos <span>Try it →</span></span>
+                <span class="pair"><img src="assets/sample-shoe.webp" data-i18n-alt="exampleShoe" alt="Sneaker product photo sample" /><span class="tag" data-i18n="products">Products</span></span>
+                <span class="lbl"><strong data-i18n="productPhotos">Product photos</strong> <span data-i18n="tryIt">Try it →</span></span>
               </button>
               <button class="demo-card" type="button" data-sample="assets/sample-dog.webp">
-                <span class="pair"><img src="assets/sample-dog.webp" alt="Dog photo sample" /><span class="tag">Animals</span></span>
-                <span class="lbl">Pets &amp; fur <span>Try it →</span></span>
+                <span class="pair"><img src="assets/sample-dog.webp" data-i18n-alt="exampleDog" alt="Dog photo sample" /><span class="tag" data-i18n="animals">Animals</span></span>
+                <span class="lbl"><strong data-i18n="pets">Pets &amp; fur</strong> <span data-i18n="tryIt">Try it →</span></span>
               </button>
             </div>
           </div>
@@ -413,39 +424,39 @@
         <section class="block" id="tools">
           <div class="wrap">
             <div class="sec-head">
-              <h2>More than a background remover</h2>
-              <p>Every tool from the classic editor is built in — and every one of them works.</p>
+              <h2 data-i18n="features">More than a background remover</h2>
+              <p data-i18n="featureHint">Every tool from the classic editor is built in — and every one of them works.</p>
             </div>
             <div class="features">
               <div class="feature">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-                <h3>Magic Brush — Erase / Restore</h3>
-                <p>AI missed a spot? Paint it away with Erase, or paint the subject back with Restore. Adjustable brush size, undo and redo included.</p>
+                <h3 data-i18n="brushFeature">Magic Brush — Erase / Restore</h3>
+                <p data-i18n="brushHelp">AI missed a spot? Paint it away with Erase, or paint the subject back with Restore. Adjustable brush size, undo and redo included.</p>
               </div>
               <div class="feature">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></div>
-                <h3>New backgrounds</h3>
-                <p>Transparent, any solid colour, scenic photo-style backgrounds, your own photo, or the original photo blurred behind your subject.</p>
+                <h3 data-i18n="newBackgrounds">New backgrounds</h3>
+                <p data-i18n="backgroundHelp">Transparent, any solid colour, scenic photo-style backgrounds, your own photo, or the original photo blurred behind your subject.</p>
               </div>
               <div class="feature">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="18" rx="7" ry="2.6"/><path d="M12 4v7M8.5 8L12 11l3.5-3"/></svg></div>
-                <h3>Realistic shadows</h3>
-                <p>Add a soft drop shadow so cut-outs sit naturally on any background — control strength, blur and distance.</p>
+                <h3 data-i18n="shadows">Realistic shadows</h3>
+                <p data-i18n="shadowHelp">Add a soft drop shadow so cut-outs sit naturally on any background — control strength, blur and distance.</p>
               </div>
               <div class="feature">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></div>
-                <h3>Resize presets</h3>
-                <p>One click to the sizes that matter: Instagram post &amp; story, Facebook link, product square — or keep the original size.</p>
+                <h3 data-i18n="presets">Resize presets</h3>
+                <p data-i18n="presetHelp">One click to the sizes that matter: Instagram post &amp; story, Facebook link, product square — or keep the original size.</p>
               </div>
               <div class="feature">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg></div>
-                <h3>Full-resolution download</h3>
-                <p>Download the finished image as a transparent PNG or a JPG on your chosen background — full size, no watermark, no credits.</p>
+                <h3 data-i18n="fullDownload">Full-resolution download</h3>
+                <p data-i18n="downloadHelp">Download the finished image as a transparent PNG or a JPG on your chosen background — full size, no watermark, no credits.</p>
               </div>
               <div class="feature">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round"><path d="M8 3H4v4M16 3h4v4M8 21H4v-4M16 21h4v-4"/><circle cx="12" cy="12" r="3"/></svg></div>
-                <h3>Before / after compare</h3>
-                <p>Hold the compare button any time to check the original against your edit, pixel for pixel.</p>
+                <h3 data-i18n="compareFeature">Before / after compare</h3>
+                <p data-i18n="compareHelp">Hold the compare button any time to check the original against your edit, pixel for pixel.</p>
               </div>
             </div>
           </div>
@@ -454,28 +465,28 @@
         <section class="block alt" id="faq">
           <div class="wrap">
             <div class="sec-head">
-              <h2>Frequently asked questions</h2>
+              <h2 data-i18n="faqTitle">Frequently asked questions</h2>
             </div>
             <div class="faq">
               <details>
-                <summary>Is it really free?</summary>
-                <p>Yes. Background removal, the editor and full-resolution downloads are all free here — no account, no credits, no watermark.</p>
+                <summary data-i18n="freeQuestion">Is it really free?</summary>
+                <p data-i18n="freeAnswer">Yes. Background removal, the editor and full-resolution downloads are all free here — no account, no credits, no watermark.</p>
               </details>
               <details>
-                <summary>Where does my photo go?</summary>
-                <p>Nowhere. The AI model runs entirely in your browser on your own device. Your images are never sent to or stored on any server.</p>
+                <summary data-i18n="privacyQuestion">Where does my photo go?</summary>
+                <p data-i18n="privacyAnswer">Nowhere. The AI model runs entirely in your browser on your own device. Your images are never sent to or stored on any server.</p>
               </details>
               <details>
-                <summary>Why did the first photo take longer?</summary>
-                <p>The AI model is built into this website. The first time you remove a background it loads from the site itself and is then kept on your device, so later visits do not download it again — a third-party mirror is used only if the built-in copy ever fails to load. After that first load, most photos finish in a few seconds.</p>
+                <summary data-i18n="slowQuestion">Why did the first photo take longer?</summary>
+                <p data-i18n="slowAnswer">The AI model is built into this website. The first time you remove a background it loads from the site itself and is then kept on your device, so later visits do not download it again — a third-party mirror is used only if the built-in copy ever fails to load. After that first load, most photos finish in a few seconds.</p>
               </details>
               <details>
-                <summary>Which images work best?</summary>
-                <p>Photos with a clear subject — people, products, pets, cars — work best. Well-lit images with some contrast between subject and background give the cleanest edges.</p>
+                <summary data-i18n="photosQuestion">Which images work best?</summary>
+                <p data-i18n="photosAnswer">Photos with a clear subject — people, products, pets, cars — work best. Well-lit images with some contrast between subject and background give the cleanest edges.</p>
               </details>
               <details>
-                <summary>Can I put my own background behind the subject?</summary>
-                <p>Yes. In the editor's Background tab choose “Your photo” and pick any image — it is placed behind your cut-out automatically.</p>
+                <summary data-i18n="ownQuestion">Can I put my own background behind the subject?</summary>
+                <p data-i18n="ownAnswer">Yes. In the editor's Background tab choose “Your photo” and pick any image — it is placed behind your cut-out automatically.</p>
               </details>
             </div>
           </div>
@@ -484,15 +495,15 @@
 
       <footer class="site">
         <div class="wrap foot">
-          <a class="logo" href="#" aria-label="CutoutBox home">
+          <a class="logo" href="#" data-i18n-aria-label="home" aria-label="CutoutBox home">
             <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0b8ce8"/><rect x="10.5" y="10.5" width="27" height="27" rx="4" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="4.5 3.8"/><circle cx="23" cy="20.5" r="4" fill="#ffffff"/><path d="M16 32.5c1-3.8 3.6-5.7 7-5.7s6 1.9 7 5.7z" fill="#ffffff"/><g transform="translate(29.5 5.5) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><circle cx="6" cy="6" r="3" fill="#0b8ce8"/><circle cx="6" cy="18" r="3" fill="#0b8ce8"/><path d="M20 4 8.12 15.88"/><path d="M14.47 12.48 20 20"/><path d="M8.12 8.12 12 12"/></g></svg></span>
-            <span class="logo-text">
+            <span class="logo-text" dir="ltr">
               <span class="logo-name">Cutout<em>Box</em></span>
               <span class="logo-domain">cutoutbox.com</span>
             </span>
           </a>
-          <span>Remove backgrounds automatically — free, private, in your browser.</span>
-          <span>© 2026 CutoutBox · cutoutbox.com</span>
+          <span data-i18n="footer">Remove backgrounds automatically — free, private, in your browser.</span>
+          <span dir="ltr">© 2026 CutoutBox · cutoutbox.com</span>
         </div>
       </footer>
     </div>
@@ -501,12 +512,12 @@
     <section class="processing" id="view-processing" aria-live="polite">
       <div class="wrap">
         <div class="proc-card">
-          <img class="preview" id="proc-preview" alt="Your uploaded photo" />
-          <h2>Removing background…</h2>
-          <p class="proc-status" id="proc-status">Starting the AI…</p>
+          <img class="preview" id="proc-preview" data-i18n-alt="preview" alt="Your uploaded photo" />
+          <h2 data-i18n="removing">Removing background…</h2>
+          <p class="proc-status" id="proc-status" data-i18n="starting">Starting the AI…</p>
           <div class="bar"><i id="proc-bar"></i></div>
-          <p class="proc-note" id="proc-note">The AI model is built into CutoutBox itself. After the first load it is kept on your device, so it does not download again on your next visit. Your photo itself never leaves this device.</p>
-          <button class="btn btn-ghost" type="button" id="proc-cancel" style="margin-top:16px">Cancel</button>
+          <p class="proc-note" id="proc-note" data-i18n="modelNote">The AI model is built into CutoutBox itself. After the first load it is kept on your device, so it does not download again on your next visit. Your photo itself never leaves this device.</p>
+          <button class="btn btn-ghost" type="button" id="proc-cancel" style="margin-top:16px" data-i18n="cancel">Cancel</button>
         </div>
       </div>
     </section>
@@ -515,14 +526,15 @@
     <div class="editor" id="view-editor">
       <div class="ed-topbar">
         <div class="ed-topbar-in">
-          <button class="btn btn-ghost" type="button" id="new-image-btn" title="New image (Shift+N)" aria-keyshortcuts="Shift+N">← New Image</button>
-          <span class="ed-filename" id="ed-filename">image.png</span>
+          <button class="btn btn-ghost" type="button" id="new-image-btn" data-i18n-title="newHint" title="New image (Shift+N)" aria-keyshortcuts="Shift+N" data-i18n="newImage">← New Image</button>
+          <span class="ed-filename" id="ed-filename" dir="auto">image.png</span>
           <span class="spacer"></span>
+          <select class="size-select language" data-i18n-aria-label="language" aria-label="Language"></select>
           <div class="dl-wrap">
-            <button class="btn btn-yellow" type="button" id="dl-toggle" title="Download options (Ctrl/Cmd+S for PNG)" aria-haspopup="true" aria-expanded="false">Download ▾</button>
+            <button class="btn btn-yellow" type="button" id="dl-toggle" data-i18n-title="downloadTitle" title="Download options (Ctrl/Cmd+S for PNG)" aria-haspopup="true" aria-expanded="false" data-i18n="download">Download ▾</button>
             <div class="dl-menu" id="dl-menu" role="menu">
-              <button type="button" id="dl-png" title="Download PNG (Ctrl/Cmd+S)" aria-keyshortcuts="Control+S Meta+S">Download PNG<small>Transparent or chosen background · full size</small></button>
-              <button type="button" id="dl-jpg">Download JPG<small>On chosen background (white if transparent) · full size</small></button>
+              <button type="button" id="dl-png" data-i18n-title="pngTitle" title="Download PNG (Ctrl/Cmd+S)" aria-keyshortcuts="Control+S Meta+S"><span data-i18n="png">Download PNG</span><small data-i18n="pngHint">Transparent or chosen background · full size</small></button>
+              <button type="button" id="dl-jpg"><span data-i18n="jpg">Download JPG</span><small data-i18n="jpgHint">On chosen background (white if transparent) · full size</small></button>
             </div>
           </div>
         </div>
@@ -533,97 +545,97 @@
             <canvas id="view" width="800" height="600"></canvas>
           </div>
           <div class="stage-tools">
-            <button class="tool-btn" type="button" id="compare-btn" title="Hold to see the original">◐ Hold to compare</button>
+            <button class="tool-btn" type="button" id="compare-btn" data-i18n-title="compareTitle" title="Hold to see the original" data-i18n="compare">◐ Hold to compare</button>
             <span style="flex:1"></span>
-            <button class="tool-btn" type="button" id="zoom-out" aria-label="Zoom out">−</button>
-            <span class="zoom-label" id="zoom-label">Fit</span>
-            <button class="tool-btn" type="button" id="zoom-in" aria-label="Zoom in">+</button>
-            <button class="tool-btn" type="button" id="zoom-fit">Fit</button>
-            <label style="font-weight:800;font-size:.88rem;color:var(--muted)" for="size-select">Size</label>
+            <button class="tool-btn" type="button" id="zoom-out" data-i18n-aria-label="zoomOut" aria-label="Zoom out">−</button>
+            <span class="zoom-label" id="zoom-label"></span>
+            <button class="tool-btn" type="button" id="zoom-in" data-i18n-aria-label="zoomIn" aria-label="Zoom in">+</button>
+            <button class="tool-btn" type="button" id="zoom-fit" data-i18n="fit">Fit</button>
+            <label style="font-weight:800;font-size:.88rem;color:var(--muted)" for="size-select" data-i18n="size">Size</label>
             <select class="size-select" id="size-select">
-              <option value="original">Original size</option>
-              <option value="1080x1080">Square · 1080×1080</option>
-              <option value="1080x1920">Story · 1080×1920</option>
-              <option value="1200x628">Facebook · 1200×628</option>
-              <option value="1500x1500">Product · 1500×1500</option>
-              <option value="800x800">Small · 800×800</option>
+              <option value="original" data-i18n="original">Original size</option>
+              <option value="1080x1080" data-i18n="square">Square · 1080×1080</option>
+              <option value="1080x1920" data-i18n="story">Story · 1080×1920</option>
+              <option value="1200x628" data-i18n="facebook">Facebook · 1200×628</option>
+              <option value="1500x1500" data-i18n="product">Product · 1500×1500</option>
+              <option value="800x800" data-i18n="small">Small · 800×800</option>
             </select>
           </div>
           <details class="hint">
-            <summary>Keyboard shortcuts</summary>
-            <p class="hint">Ctrl/Cmd+Z to undo, Ctrl/Cmd+Shift+Z to redo, Ctrl/Cmd+S to download a PNG.
+            <summary data-i18n="shortcuts">Keyboard shortcuts</summary>
+            <p class="hint" data-i18n="shortcutHint">Ctrl/Cmd+Z to undo, Ctrl/Cmd+Shift+Z to redo, Ctrl/Cmd+S to download a PNG.
               In Erase / Restore, use [ and ] to resize the brush. Shift+N starts a new image.</p>
           </details>
         </div>
 
         <aside class="panel">
           <div class="tabs" role="tablist">
-            <button type="button" class="active" data-tab="bg" role="tab">Background</button>
-            <button type="button" data-tab="brush" role="tab">Erase / Restore</button>
-            <button type="button" data-tab="fx" role="tab">Effects</button>
+            <button type="button" class="active" data-tab="bg" role="tab" data-i18n="background">Background</button>
+            <button type="button" data-tab="brush" role="tab" data-i18n="brushTab">Erase / Restore</button>
+            <button type="button" data-tab="fx" role="tab" data-i18n="effects">Effects</button>
           </div>
 
           <div class="tab-page active" id="tab-bg">
-            <h4>Background</h4>
+            <h4 data-i18n="background">Background</h4>
             <div class="bg-grid" id="scene-grid"></div>
-            <h4>Colour</h4>
+            <h4 data-i18n="colour">Colour</h4>
             <div class="swatches" id="swatches"></div>
             <div class="color-row">
-              <input type="color" id="custom-color" value="#4f9cf9" aria-label="Custom background colour" />
-              <span>Custom colour</span>
+              <input type="color" id="custom-color" value="#4f9cf9" data-i18n-aria-label="customColour" aria-label="Custom background colour" />
+              <span data-i18n="custom">Custom colour</span>
             </div>
-            <h4>Blur original background</h4>
+            <h4 id="blur-range-label" data-i18n="blurBackground">Blur original background</h4>
             <div class="range-row">
-              <input type="range" id="blur-range" min="0" max="30" value="12" />
+              <input type="range" id="blur-range" aria-labelledby="blur-range-label" min="0" max="30" value="12" />
               <output id="blur-out">12px</output>
             </div>
-            <p class="hint">Pick “Blur” above, then use this slider to soften the original photo behind your subject.</p>
-            <h4>Your own background photo</h4>
-            <button class="btn btn-ghost full-btn" type="button" id="bg-upload-btn">Upload background photo</button>
+            <p class="hint" data-i18n="blurHint">Pick “Blur” above, then use this slider to soften the original photo behind your subject.</p>
+            <h4 data-i18n="yourBackground">Your own background photo</h4>
+            <button class="btn btn-ghost full-btn" type="button" id="bg-upload-btn" data-i18n="uploadBackground">Upload background photo</button>
           </div>
 
           <div class="tab-page" id="tab-brush">
-            <h4>Magic Brush</h4>
-            <div class="seg" role="group" aria-label="Brush mode">
-              <button type="button" id="mode-erase" class="active">Erase</button>
-              <button type="button" id="mode-restore">Restore</button>
+            <h4 data-i18n="magicBrush">Magic Brush</h4>
+            <div class="seg" role="group" data-i18n-aria-label="brushMode" aria-label="Brush mode">
+              <button type="button" id="mode-erase" class="active" data-i18n="erase">Erase</button>
+              <button type="button" id="mode-restore" data-i18n="restore">Restore</button>
             </div>
-            <h4>Brush size</h4>
+            <h4 id="brush-range-label" data-i18n="brushSize">Brush size</h4>
             <div class="range-row">
-              <input type="range" id="brush-range" title="Smaller [ or larger ] brush" aria-keyshortcuts="[ ]" min="4" max="160" value="48" />
+              <input type="range" id="brush-range" aria-labelledby="brush-range-label" data-i18n-title="brushTitle" title="Smaller [ or larger ] brush" aria-keyshortcuts="[ ]" min="4" max="160" value="48" />
               <output id="brush-out">48px</output>
             </div>
-            <p class="hint">Paint on the image: Erase removes parts of the subject, Restore paints the AI cut-out back. Switch to the Background tab to stop brushing.</p>
-            <h4>History</h4>
+            <p class="hint" data-i18n="brushHint">Paint on the image: Erase removes parts of the subject, Restore paints the AI cut-out back. Switch to the Background tab to stop brushing.</p>
+            <h4 data-i18n="history">History</h4>
             <div style="display:flex;gap:8px">
-              <button class="btn btn-ghost" type="button" id="undo-btn" title="Undo (Ctrl/Cmd+Z)" aria-keyshortcuts="Control+Z Meta+Z" style="flex:1" disabled>↩ Undo</button>
-              <button class="btn btn-ghost" type="button" id="redo-btn" title="Redo (Ctrl/Cmd+Shift+Z)" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" style="flex:1" disabled>↪ Redo</button>
+              <button class="btn btn-ghost" type="button" id="undo-btn" data-i18n-title="undoTitle" title="Undo (Ctrl/Cmd+Z)" aria-keyshortcuts="Control+Z Meta+Z" style="flex:1" disabled data-i18n="undo">↩ Undo</button>
+              <button class="btn btn-ghost" type="button" id="redo-btn" data-i18n-title="redoTitle" title="Redo (Ctrl/Cmd+Shift+Z)" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" style="flex:1" disabled data-i18n="redo">↪ Redo</button>
             </div>
-            <button class="btn btn-ghost full-btn" type="button" id="reset-mask-btn">Reset to AI result</button>
+            <button class="btn btn-ghost full-btn" type="button" id="reset-mask-btn" data-i18n="reset">Reset to AI result</button>
           </div>
 
           <div class="tab-page" id="tab-fx">
-            <h4>Shadow</h4>
+            <h4 data-i18n="shadow">Shadow</h4>
             <div class="switch-row">
-              <span>Drop shadow</span>
-              <label class="switch"><input type="checkbox" id="shadow-toggle" /><i></i></label>
+              <span id="shadow-toggle-label" data-i18n="dropShadow">Drop shadow</span>
+              <label class="switch"><input type="checkbox" id="shadow-toggle" aria-labelledby="shadow-toggle-label" /><i></i></label>
             </div>
-            <h4>Shadow strength</h4>
+            <h4 id="shadow-alpha-label" data-i18n="strength">Shadow strength</h4>
             <div class="range-row">
-              <input type="range" id="shadow-alpha" min="5" max="80" value="38" />
+              <input type="range" id="shadow-alpha" aria-labelledby="shadow-alpha-label" min="5" max="80" value="38" />
               <output id="shadow-alpha-out">38%</output>
             </div>
-            <h4>Shadow softness</h4>
+            <h4 id="shadow-blur-label" data-i18n="softness">Shadow softness</h4>
             <div class="range-row">
-              <input type="range" id="shadow-blur" min="0" max="60" value="18" />
+              <input type="range" id="shadow-blur" aria-labelledby="shadow-blur-label" min="0" max="60" value="18" />
               <output id="shadow-blur-out">18px</output>
             </div>
-            <h4>Shadow distance</h4>
+            <h4 id="shadow-dist-label" data-i18n="distance">Shadow distance</h4>
             <div class="range-row">
-              <input type="range" id="shadow-dist" min="0" max="60" value="14" />
+              <input type="range" id="shadow-dist" aria-labelledby="shadow-dist-label" min="0" max="60" value="14" />
               <output id="shadow-dist-out">14px</output>
             </div>
-            <p class="hint">Shadows look best on colour or photo backgrounds — on a transparent PNG the shadow is baked in softly beneath the subject.</p>
+            <p class="hint" data-i18n="shadowHint">Shadows look best on colour or photo backgrounds — on a transparent PNG the shadow is baked in softly beneath the subject.</p>
           </div>
         </aside>
       </div>
@@ -633,11 +645,52 @@
     <input type="file" id="bg-file-input" accept="image/*" class="hidden" />
     <div class="toast" id="toast" role="status"></div>
 
+    <script src="locales.js"></script>
     <script>
     (function () {
       'use strict';
       var $ = function (s, r) { return (r || document).querySelector(s); };
       var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+      /* ---------------- Language ---------------- */
+      var language = navigator.language.split('-')[0];
+      try { language = localStorage.getItem('cutoutbox.language') || language; } catch (e) { /* Storage disabled */ }
+      var languages = Object.keys(cutoutLocales);
+      if (languages.indexOf(language) === -1) language = 'en';
+
+      function t(key) {
+        return cutoutLocales[language].messages[key] || cutoutLocales.en.messages[key];
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = language;
+        document.documentElement.dir = cutoutLocales[language].dir;
+        $$('.language').forEach(function (select) { select.value = language; });
+        $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+        ['aria-label', 'alt', 'title'].forEach(function (attr) {
+          $$('[data-i18n-' + attr + ']').forEach(function (el) {
+            el.setAttribute(attr, t(el.getAttribute('data-i18n-' + attr)));
+          });
+        });
+        $$('[data-color]').forEach(function (el) {
+          el.setAttribute('aria-label', t('swatch').replace('{colour}', el.dataset.color));
+        });
+      }
+
+      $$('.language').forEach(function (select) {
+        languages.forEach(function (code) {
+          var option = new Option(cutoutLocales[code].name, code);
+          option.lang = code;
+          option.dir = cutoutLocales[code].dir;
+          select.add(option);
+        });
+        select.addEventListener('change', function () {
+          language = select.value;
+          $('#toast').classList.remove('show');
+          try { localStorage.setItem('cutoutbox.language', language); } catch (e) { /* Storage disabled */ }
+          applyLanguage();
+        });
+      });
 
       var toastTimer = null;
       function toast(msg, ms) {
@@ -722,7 +775,7 @@
       });
       $('#paste-btn').addEventListener('click', function () {
         if (!navigator.clipboard || !navigator.clipboard.read) {
-          toast('Press Ctrl+V (or Cmd+V) anywhere on this page to paste an image.');
+          toast(t('pasteKeys'));
           return;
         }
         navigator.clipboard.read().then(function (items) {
@@ -735,9 +788,9 @@
               }
             }
           }
-          toast('No image found on the clipboard. Copy an image first, then try again.');
+          toast(t('emptyClipboard'));
         }).catch(function () {
-          toast('Clipboard access was blocked. Press Ctrl+V (or Cmd+V) on this page instead.');
+          toast(t('blockedClipboard'));
         });
       });
       $('#url-toggle').addEventListener('click', function () {
@@ -748,8 +801,8 @@
       $('#url-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') loadFromUrl(); });
       function loadFromUrl() {
         var url = $('#url-input').value.trim();
-        if (!url) { toast('Paste an image URL first.'); return; }
-        toast('Loading image from URL…');
+        if (!url) { toast(t('emptyUrl')); return; }
+        toast(t('loadingUrl'));
         fetch(url).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.blob();
@@ -757,7 +810,7 @@
           if (blob.type.indexOf('image/') !== 0) throw new Error('not-image');
           processBlob(blob, 'url-image.png');
         }).catch(function () {
-          toast('Could not load that URL — the site may block cross-site loading. Download the image and upload the file instead.', 5200);
+          toast(t('urlError'), 5200);
         });
       }
 
@@ -766,10 +819,10 @@
         b.addEventListener('focus', warmUpAi);
         b.addEventListener('click', function () {
           var path = b.getAttribute('data-sample');
-          toast('Loading sample photo…');
+          toast(t('loadingSample'));
           fetch(path).then(function (r) { return r.blob(); }).then(function (blob) {
             processBlob(blob, path.split('/').pop());
-          }).catch(function () { toast('Sample could not be loaded.'); });
+          }).catch(function () { toast(t('sampleError')); });
         });
       });
 
@@ -871,9 +924,9 @@
             if (state.cancelled) return;
             var pct = total ? Math.round((current / total) * 100) : 0;
             if (String(key).indexOf('fetch') === 0) {
-              setProgress(5 + pct * 0.45, 'Loading the built-in AI model… ' + pct + '%');
+              setProgress(5 + pct * 0.45, t('loadingModel').replace('{percent}', pct));
             } else {
-              setProgress(50 + pct * 0.48, 'AI is cutting out your subject… ' + pct + '%');
+              setProgress(50 + pct * 0.48, t('cutting').replace('{percent}', pct));
             }
           }
         };
@@ -974,42 +1027,42 @@
 
       function processBlob(blob, name) {
         if (!blob || (blob.type && blob.type.indexOf('image/') !== 0)) {
-          toast('That file is not an image. Please choose a JPG, PNG or WebP photo.');
+          toast(t('invalidImage'));
           return;
         }
         state.cancelled = false;
         state.fileName = name || 'image.png';
         showView('processing');
-        setProgress(4, 'Reading your photo…');
+        setProgress(4, t('reading'));
         $('#proc-preview').src = URL.createObjectURL(blob);
 
         loadImageFromBlob(blob).then(function (loaded) {
           if (state.cancelled) return null;
           var origImg = loaded.img;
-          setProgress(8, 'Starting the AI…');
+          setProgress(8, t('starting'));
           return aiRemove(blob).then(function (outBlob) {
             return loadImageFromBlob(outBlob).then(function (res) { return { orig: origImg, fgImg: res.img, usedFallback: false }; });
           }).catch(function (err) {
             if (state.cancelled) return null;
-            setProgress(70, 'AI unavailable — using basic removal…');
+            setProgress(70, t('basic'));
             return { orig: origImg, fgCanvasDirect: fallbackRemove(origImg), usedFallback: true };
           });
         }).then(function (result) {
           if (!result || state.cancelled) return;
           setupEditor(result);
-          setProgress(100, 'Done!');
+          setProgress(100, t('done'));
           setTimeout(function () {
             showView('editor');
             if (result.usedFallback) {
-              toast('The AI could not start, so a basic edge removal was used instead. Reload the page and try again for full AI quality.', 5600);
+              toast(t('fallback'), 5600);
             } else {
-              toast('Background removed. Pick a background, polish with the brush, then Download.');
+              toast(t('removed'));
             }
           }, 250);
         }).catch(function () {
           if (state.cancelled) return;
           showView('home');
-          toast('Sorry — that image could not be processed. Try a different photo.');
+          toast(t('processError'));
         });
       }
 
@@ -1045,14 +1098,14 @@
 
       /* ---------------- Background options ---------------- */
       var SCENES = [
-        { id: 'transparent', name: 'None', css: null },
-        { id: 'blur', name: 'Blur', css: 'linear-gradient(135deg,#9db8cc,#5d7183)' },
-        { id: 'sunset', name: 'Sunset', css: 'linear-gradient(180deg,#ff9a56,#ff5e7a)' },
-        { id: 'ocean', name: 'Ocean', css: 'linear-gradient(180deg,#43cea2,#185a9d)' },
-        { id: 'forest', name: 'Forest', css: 'linear-gradient(180deg,#a8e063,#2f7d32)' },
-        { id: 'studio', name: 'Studio', css: 'radial-gradient(circle at 50% 35%,#f4f6f8,#9aa7b1)' },
-        { id: 'pink', name: 'Pink', css: 'linear-gradient(135deg,#ff9a9e,#fecfef)' },
-        { id: 'night', name: 'Night', css: 'linear-gradient(180deg,#232a4d,#0c0f22)' }
+        { id: 'transparent', css: null },
+        { id: 'blur', css: 'linear-gradient(135deg,#9db8cc,#5d7183)' },
+        { id: 'sunset', css: 'linear-gradient(180deg,#ff9a56,#ff5e7a)' },
+        { id: 'ocean', css: 'linear-gradient(180deg,#43cea2,#185a9d)' },
+        { id: 'forest', css: 'linear-gradient(180deg,#a8e063,#2f7d32)' },
+        { id: 'studio', css: 'radial-gradient(circle at 50% 35%,#f4f6f8,#9aa7b1)' },
+        { id: 'pink', css: 'linear-gradient(135deg,#ff9a9e,#fecfef)' },
+        { id: 'night', css: 'linear-gradient(180deg,#232a4d,#0c0f22)' }
       ];
       var sceneGrid = $('#scene-grid');
       SCENES.forEach(function (sc) {
@@ -1064,7 +1117,7 @@
         fill.className = 'fill' + (sc.css ? '' : ' checker-fill');
         if (sc.css) fill.style.background = sc.css;
         var cap = document.createElement('span');
-        cap.className = 'cap'; cap.textContent = sc.name;
+        cap.className = 'cap'; cap.setAttribute('data-i18n', sc.id);
         b.appendChild(fill); b.appendChild(cap);
         b.addEventListener('click', function () {
           if (sc.id === 'transparent') state.bg.type = 'transparent';
@@ -1083,7 +1136,6 @@
         b.className = 'sw';
         b.style.background = col;
         b.setAttribute('data-color', col);
-        b.setAttribute('aria-label', 'Background colour ' + col);
         b.addEventListener('click', function () {
           state.bg.type = 'color'; state.bg.color = col;
           $('#custom-color').value = col;
@@ -1119,8 +1171,8 @@
         loadImageFromBlob(f).then(function (res) {
           state.bg.type = 'photo'; state.bg.photo = res.img;
           refreshBgSelection(); render();
-          toast('Your photo is now the background.');
-        }).catch(function () { toast('That background image could not be loaded.'); });
+          toast(t('newBackground'));
+        }).catch(function () { toast(t('backgroundError')); });
       });
 
       $('#blur-range').addEventListener('input', function (e) {
@@ -1342,7 +1394,7 @@
         ctx.clearRect(0, 0, state.natW, state.natH);
         ctx.drawImage(state.pristineFg, 0, 0);
         render();
-        toast('Back to the untouched AI cut-out.');
+        toast(t('resetDone'));
       });
       $('#mode-erase').addEventListener('click', function () { setBrushMode('erase'); });
       $('#mode-restore').addEventListener('click', function () { setBrushMode('restore'); });
@@ -1460,7 +1512,7 @@
           octx.drawImage(rc, 0, 0);
         }
         out.toBlob(function (blob) {
-          if (!blob) { toast('Download failed — please try again.'); return; }
+          if (!blob) { toast(t('downloadError')); return; }
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           a.download = baseName() + '-no-bg.' + format;
@@ -1468,7 +1520,7 @@
           a.click();
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-          toast('Downloading ' + a.download + ' — full resolution.');
+          toast(t('downloading').replace('{file}', function () { return '\u2068' + a.download + '\u2069'; }));
         }, format === 'png' ? 'image/png' : 'image/jpeg', 0.92);
       }
       $('#dl-png').addEventListener('click', function () { download('png'); });
@@ -1476,6 +1528,7 @@
 
       $('#new-image-btn').addEventListener('click', function () { showView('home'); });
 
+      applyLanguage();
       showView('home');
     })();
     </script>
