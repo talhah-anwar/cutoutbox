@@ -21,12 +21,13 @@ computer: there is no server, no account, and no upload.
 - Erase/restore brush with undo/redo for touch-ups
 - Download as PNG, JPG, or WebP
 - Works on desktop and mobile browsers
+- Switch between English, Turkish and Arabic, including right-to-left layout
 - Private by design: processing happens locally in the browser
 
 ## How it works
 
-CutoutBox is plain HTML/CSS/JavaScript in a single `index.html` — no build
-step, no framework. Background removal uses the
+CutoutBox is plain HTML/CSS/JavaScript in `index.html`, with translations
+in `locales.js`. No build step or framework is needed. Background removal uses the
 [`@imgly/background-removal`](https://github.com/imgly/background-removal-js)
 library, which runs an ISNet segmentation model in the browser via ONNX
 Runtime Web (WebAssembly).
@@ -61,14 +62,13 @@ browser because of module/CORS restrictions — use a local server.
 
 ## Tech
 
-- Vanilla HTML, CSS, JavaScript (single file, no build step)
+- Vanilla HTML, CSS, JavaScript (no build step)
 - `@imgly/background-removal` 1.5.5 (ISNet quint8 model, ONNX Runtime Web)
 - Canvas API for the editor, brush, and export
 
 ## Roadmap
 
 - Batch processing for multiple images
-- Internationalization (i18n) with RTL language support
 - PWA support for installable, offline use
 - WebGPU acceleration where available
 - Automated tests

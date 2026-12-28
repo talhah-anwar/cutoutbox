@@ -8,7 +8,7 @@ place for a first open-source contribution.
 1. Fork this repository and clone your fork.
 2. Serve the folder with any static server:
    `python3 -m http.server 8000` and open http://localhost:8000
-3. Edit `index.html` (the whole app is in that one file) and refresh.
+3. Edit `index.html` or `locales.js` and refresh.
 
 There is no build step and no dependencies to install.
 
@@ -18,6 +18,16 @@ There is no build step and no dependencies to install.
 - Translate the interface into your language
 - Fix bugs, improve mobile UX or accessibility
 - Improve documentation or add a screenshot to the README
+
+## Adding a language
+
+Copy the `en` entry in `locales.js`. Use the language code as the key, write
+the language name in that language and set `dir` to `ltr` or `rtl`. Translate
+the messages, keeping the keys and placeholders like `{file}` unchanged.
+The new language appears in both selectors automatically.
+
+Try a sample photo, change languages in the editor and check that your edits
+stay in place. Reload the page to check the language choice is remembered.
 
 ## Guidelines
 
